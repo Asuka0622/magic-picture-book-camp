@@ -1,0 +1,13 @@
+{
+  "deviceOrientation": "landscape",
+  "showStatusBar": false,
+  "networkTimeout": {
+    "request": 8000,
+    "downloadFile": 10000
+  },
+  "subpackages": [
+    { "name": "sub_summer", "root": "subpackages/sub_summer/" },
+    { "name": "sub_autumn", "root": "subpackages/sub_autumn/" },
+    { "name": "sub_winter", "root": "subpackages/sub_winter/" }
+  ]
+}

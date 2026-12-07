@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MagicPictureBookCampSaveV110",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "first_launch_handoff_done",
+    "child_profile",
+    "chapter_snapshot",
+    "parent_bindings",
+    "journal_records"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.1.0" },
+    "first_launch_handoff_done": { "type": "boolean" },
+    "child_profile": {
+      "type": "object",
+      "required": ["nickname", "dda_tier", "daily_limit_minutes", "today_played_seconds", "last_active_date"],
+      "properties": {
+        "nickname": { "type": "string" },
+        "dda_tier": { "enum": ["sprout", "standard", "advanced"] },
+        "daily_limit_minutes": { "enum": [15, 20, 30] },
+        "today_played_seconds": { "type": "integer", "minimum": 0 },
+        "last_active_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "chapter_snapshot": {
+      "type": "object",
+      "required": ["day", "chapter_id", "sub_stage", "stage_progress", "permanent_props", "updated_at"],
+      "properties": {
+        "day": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "chapter_id": { "type": "string" },
+        "sub_stage": { "enum": ["english", "hanzi", "math", "complete"] },
+        "stage_progress": {
+          "type": "object",
+          "required": ["en_found", "zh_completed_strokes", "math_placed_count"],
+          "properties": {
+            "en_found": { "type": "boolean" },
+            "zh_completed_strokes": { "type": "integer", "minimum": 0 },
+            "math_placed_count": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "permanent_props": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "updated_at": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "parent_bindings": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["parent_unionid", "role", "service_account_followed", "subscribe_msg_quota"],
+        "properties": {
+          "parent_unionid": { "type": "string" },
+          "role": { "type": "string" },
+          "service_account_followed": { "type": "boolean" },
+          "subscribe_msg_quota": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "journal_records": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["day", "season", "learned_zh", "learned_en", "simplified_strokes"],
+        "properties": {
+          "day": { "type": "integer", "minimum": 1, "maximum": 20 },
+          "season": { "enum": ["spring", "summer", "autumn", "winter"] },
+          "learned_zh": { "type": "array", "items": { "type": "string" } },
+          "learned_en": { "type": "array", "items": { "type": "string" } },
+          "simplified_strokes": { "type": "object" }
+        }
+      }
+    }
+  }
+}
